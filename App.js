@@ -9,8 +9,17 @@ export default function App() {
   const [message, setMessage] = useState('');
 
   const handleValidation = () => {
-    setMessage('si o no?');
-
+    if (email === '' || password === '') {
+      setMessage('Por favor, completa todos los campos');
+    } else if (!email.includes('@')) {
+      setMessage('Por favor, ingresa un email valido');
+    } else if (password.length < 6) {
+      setMessage('Por favor, ingresa una contraseña valida');
+    } else if (email === 'admin@test.com' && password === '123456') {
+      setTimeout(() => setMessage('Bienvenido!'), 2000, setMessage('Cargando...'));
+    } else {
+      setTimeout(() => setMessage('Credenciales incorrectas'), 2000, setMessage('Cargando...'));
+    }
   }
 
   const [fontsLoaded] = useFonts({
@@ -57,7 +66,7 @@ export default function App() {
         <TouchableOpacity onPress={handleValidation} style={styles.button}>
           <Text style={styles.buttonText}>Log In</Text>
         </TouchableOpacity>
-        <Text style={styles.buttonText}>{message}</Text>
+        <Text style={styles.messageText}>{message}</Text>
       </View>
     </View>
   );
@@ -109,6 +118,7 @@ const styles = StyleSheet.create({
   buttonContainer: {
     flex: 6,
     backgroundColor: 'black',
+    gap: 20,
   },
   button: {
     height: '12.5%',
@@ -120,6 +130,10 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: 'white',
+    fontSize: 16,
+  },
+  messageText: {
+    color: '#AAAAAA',
     fontSize: 16,
   }
 });
