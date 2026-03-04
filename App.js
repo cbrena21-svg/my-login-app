@@ -6,6 +6,12 @@ export default function App() {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [message, setMessage] = useState('');
+
+  const handleValidation = () => {
+    setMessage('si o no?');
+
+  }
 
   const [fontsLoaded] = useFonts({
     Insta: require('./assets/fonts/VeganStylePersonalUse-5Y58.ttf'),
@@ -48,9 +54,10 @@ export default function App() {
       </View>
 
       <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.button}>
+        <TouchableOpacity onPress={handleValidation} style={styles.button}>
           <Text style={styles.buttonText}>Log In</Text>
         </TouchableOpacity>
+        <Text style={styles.buttonText}>{message}</Text>
       </View>
     </View>
   );
